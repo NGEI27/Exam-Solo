@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Stream - Web Player</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Mobile Menu Toggle (CSS-only checkbox hack) -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle-checkbox" hidden>
+    <label for="menu-toggle" class="sidebar-overlay" aria-hidden="true"></label>
+
+    <div class="app-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <label for="menu-toggle" class="mobile-menu-close" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </label>
+            <nav class="sidebar-nav" aria-label="Main Navigation">
+                <ul class="nav-list primary-nav">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                                <rect x="14" y="14" width="7" height="7" rx="1"/>
+                                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                            </svg>
+                            <span>My Library</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <ul class="nav-list secondary-nav">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                            <span>Pins</span>
+                            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18V5l12-2v13"/>
+                                <circle cx="6" cy="18" r="3"/>
+                                <circle cx="18" cy="16" r="3"/>
+                            </svg>
+                            <span>Playlists</span>
+                            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                            <span>Liked songs</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            <span>Saves</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                <polyline points="21 15 16 10 5 21"/>
+                            </svg>
+                            <span>Albums</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            <span>Folders</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="23"/>
+                                <line x1="8" y1="23" x2="16" y2="23"/>
+                            </svg>
+                            <span>Podcasts</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                            </svg>
+                            <span>Audiobooks</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                            <span>Artists</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-wrapper">
+            <!-- Top Header -->
+            <header class="top-header">
+                <nav class="top-nav" aria-label="Top Navigation">
+                    <ul class="top-nav-list">
+                        <li class="top-nav-item mobile-menu-item">
+                            <label for="menu-toggle" class="mobile-menu-toggle" aria-label="Toggle menu">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="3" y1="12" x2="21" y2="12"/>
+                                    <line x1="3" y1="6" x2="21" y2="6"/>
+                                    <line x1="3" y1="18" x2="21" y2="18"/>
+                                </svg>
+                            </label>
+                        </li>
+                        <li class="top-nav-item">
+                            <a href="#" class="top-nav-link active">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                    <polyline points="9 22 9 12 15 12 15 22"/>
+                                </svg>
+                                <span>Home</span>
+                            </a>
+                        </li>
+                        <li class="top-nav-item">
+                            <a href="#" class="top-nav-link">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                </svg>
+                                <span>Discover</span>
+                            </a>
+                        </li>
+                        <li class="top-nav-item search-item">
+                            <a href="#" class="top-nav-link">
+                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="m21 21-4.35-4.35"/>
+                                </svg>
+                                <span>Search</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <ul class="header-actions">
+                    <li class="action-item">
+                        <a href="#" class="action-link" aria-label="Notifications">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="action-item">
+                        <a href="#" class="action-link" aria-label="Downloads">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="action-item">
+                        <a href="#" class="action-link" aria-label="People">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="action-item">
+                        <a href="#" class="action-link" aria-label="Settings">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="action-item profile-item">
+                        <a href="#" class="profile-link" aria-label="Profile">
+                            <img src="images/avatar.jpg" alt="User Profile" class="profile-avatar">
+                        </a>
+                    </li>
+                </ul>
+            </header>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Filter Tabs -->
+                <nav class="filter-tabs" aria-label="Content Filters">
+                    <ul class="filter-list">
+                        <li class="filter-item">
+                            <a href="#" class="filter-link active">All</a>
+                        </li>
+                        <li class="filter-item">
+                            <a href="#" class="filter-link">Music</a>
+                        </li>
+                        <li class="filter-item">
+                            <a href="#" class="filter-link">Podcasts</a>
+                        </li>
+                        <li class="filter-item">
+                            <a href="#" class="filter-link">Audiobooks</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Made For You Section -->
+                <section class="content-section">
+                    <header class="section-header">
+                        <h2 class="section-title">Made For You</h2>
+                        <nav class="section-nav" aria-label="Made For You Navigation">
+                            <ul class="section-nav-list">
+                                <li><a href="#" class="section-nav-link" aria-label="Previous">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="15 18 9 12 15 6"/>
+                                    </svg>
+                                </a></li>
+                                <li><a href="#" class="section-nav-link" aria-label="Next">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="9 18 15 12 9 6"/>
+                                    </svg>
+                                </a></li>
+                                <li><a href="#" class="section-nav-link more" aria-label="More options">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="1"/>
+                                        <circle cx="19" cy="12" r="1"/>
+                                        <circle cx="5" cy="12" r="1"/>
+                                    </svg>
+                                </a></li>
+                            </ul>
+                        </nav>
+                    </header>
+
+                    <ul class="card-grid">
+                        <li class="card-item">
+                            <article class="playlist-card">
+                                <div class="card-image">
+                                    <img src="images/discover-weekly.jpg" alt="Discover Weekly" loading="lazy">
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play Discover Weekly">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Discover Weekly</h3>
+                                    <p class="card-description">Your weekly mixtape of fresh music.</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="card-item">
+                            <article class="playlist-card">
+                                <div class="card-image">
+                                    <img src="images/daily-mix-1.jpg" alt="Daily Mix 1" loading="lazy">
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play Daily Mix 1">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Daily Mix 1</h3>
+                                    <p class="card-description">Linkin Park, System Of A Down, Coal Chamber...</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="card-item">
+                            <article class="playlist-card">
+                                <div class="card-image">
+                                    <img src="images/daily-mix-2.jpg" alt="Daily Mix 2" loading="lazy">
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play Daily Mix 2">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Daily Mix 2</h3>
+                                    <p class="card-description">Avril Lavigne, Lorde, Charli XCX and more</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="card-item">
+                            <article class="playlist-card">
+                                <div class="card-image">
+                                    <img src="images/daily-mix-3.jpg" alt="Daily Mix 3" loading="lazy">
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play Daily Mix 3">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Daily Mix 3</h3>
+                                    <p class="card-description">The Strokes, Martin Garrix, MGMT and more</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="card-item">
+                            <article class="playlist-card">
+                                <div class="card-image">
+                                    <img src="images/daily-mix-4.jpg" alt="Daily Mix 4" loading="lazy">
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play Daily Mix 4">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Daily Mix 4</h3>
+                                    <p class="card-description">Chuck Berry, Elvis Presley, Roy Orbison and more</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="card-item">
+                            <article class="playlist-card">
+                                <div class="card-image">
+                                    <img src="images/daily-mix-5.jpg" alt="Daily Mix 5" loading="lazy">
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play Daily Mix 5">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Daily Mix 5</h3>
+                                    <p class="card-description">Frank Sinatra, Engelbert, Dean Martin and more</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="card-item">
+                            <article class="playlist-card">
+                                <div class="card-image">
+                                    <img src="images/nirvana-radio.jpg" alt="Nirvana Radio" loading="lazy">
+                                    <span class="radio-badge">Radio</span>
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play Nirvana Radio">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Nirvana Radio</h3>
+                                    <p class="card-description">With Panic! At The Disco, The Strokes, MGMT and more</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="card-item">
+                            <article class="playlist-card">
+                                <div class="card-image">
+                                    <img src="images/falloutboy-radio.jpg" alt="Fall Out Boy Radio" loading="lazy">
+                                    <span class="radio-badge">Radio</span>
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play Fall Out Boy Radio">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Fall Out Boy Ra...</h3>
+                                    <p class="card-description">With Panic! At The Disco, The All-American Rejects,...</p>
+                                </div>
+                            </article>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Your Top Mixes Section -->
+                <section class="content-section">
+                    <header class="section-header">
+                        <h2 class="section-title">Your top mixes</h2>
+                        <nav class="section-nav" aria-label="Your Top Mixes Navigation">
+                            <ul class="section-nav-list">
+                                <li><a href="#" class="section-nav-link" aria-label="Previous">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="15 18 9 12 15 6"/>
+                                    </svg>
+                                </a></li>
+                                <li><a href="#" class="section-nav-link" aria-label="Next">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="9 18 15 12 9 6"/>
+                                    </svg>
+                                </a></li>
+                                <li><a href="#" class="section-nav-link more" aria-label="More options">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="1"/>
+                                        <circle cx="19" cy="12" r="1"/>
+                                        <circle cx="5" cy="12" r="1"/>
+                                    </svg>
+                                </a></li>
+                            </ul>
+                        </nav>
+                    </header>
+
+                    <ul class="card-grid">
+                        <li class="card-item">
+                            <article class="playlist-card">
+                                <div class="card-image">
+                                    <img src="images/rock-mix.jpg" alt="Rock Mix" loading="lazy">
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play Rock Mix">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Rock Mix</h3>
+                                    <p class="card-description">Red Hot Chili Peppers, R.E.M., Guns N' Roses...</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="card-item">
+                            <article class="playlist-card">
+                                <div class="card-image">
+                                    <img src="images/chill-mix.jpg" alt="Chill Mix" loading="lazy">
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play Chill Mix">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Chill Mix</h3>
+                                    <p class="card-description">MF DOOM, Daft Punk, The Chainsmokers, and more</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="card-item">
+                            <article class="playlist-card">
+                                <div class="card-image">
+                                    <img src="images/pop-mix.jpg" alt="Pop Mix" loading="lazy">
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play Pop Mix">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Pop Mix</h3>
+                                    <p class="card-description">Red Hot Chili Peppers, R.E.M., Guns N' Roses...</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="card-item">
+                            <article class="playlist-card">
+                                <div class="card-image">
+                                    <img src="images/daftpunk-mix.jpg" alt="Daft Punk Mix" loading="lazy">
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play Daft Punk Mix">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Daft Punk Mix</h3>
+                                    <p class="card-description">Daft Punk, MGMT, Muse, and more</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="card-item">
+                            <article class="playlist-card">
+                                <div class="card-image">
+                                    <img src="images/happy-mix.jpg" alt="Happy Mix" loading="lazy">
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play Happy Mix">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Happy Mix</h3>
+                                    <p class="card-description">The Turtles, Van Morrison, ABBA and more</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="card-item">
+                            <article class="playlist-card">
+                                <div class="card-image">
+                                    <img src="images/davidbowie-mix.jpg" alt="David Bowie Mix" loading="lazy">
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play David Bowie Mix">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="card-title">David Bowie Mix</h3>
+                                    <p class="card-description">Soft Cell, The Who and The Clash</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="card-item">
+                            <article class="playlist-card">
+                                <div class="card-image">
+                                    <img src="images/upbeat-mix.jpg" alt="Upbeat Mix" loading="lazy">
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play Upbeat Mix">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Upbeat Mix</h3>
+                                    <p class="card-description">Kylie Minogue, Charli XCX, Cage The Elephant and...</p>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="card-item">
+                            <article class="playlist-card">
+                                <div class="card-image">
+                                    <img src="images/60s-mix.jpg" alt="60s Mix" loading="lazy">
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play 60s Mix">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <h3 class="card-title">60s Mix</h3>
+                                    <p class="card-description">Chuck Berry, Skeeter David, Van Morrison and...</p>
+                                </div>
+                            </article>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Your Favorite Artists Section -->
+                <section class="content-section">
+                    <header class="section-header">
+                        <h2 class="section-title">Your favorite artists</h2>
+                        <nav class="section-nav" aria-label="Your Favorite Artists Navigation">
+                            <ul class="section-nav-list">
+                                <li><a href="#" class="section-nav-link" aria-label="Previous">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="15 18 9 12 15 6"/>
+                                    </svg>
+                                </a></li>
+                                <li><a href="#" class="section-nav-link" aria-label="Next">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="9 18 15 12 9 6"/>
+                                    </svg>
+                                </a></li>
+                                <li><a href="#" class="section-nav-link more" aria-label="More options">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="1"/>
+                                        <circle cx="19" cy="12" r="1"/>
+                                        <circle cx="5" cy="12" r="1"/>
+                                    </svg>
+                                </a></li>
+                            </ul>
+                        </nav>
+                    </header>
+
+                    <ul class="artist-grid">
+                        <li class="artist-item">
+                            <article class="artist-card">
+                                <div class="artist-image">
+                                    <img src="images/artist-1.jpg" alt="Artist" loading="lazy">
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play artist">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="artist-item">
+                            <article class="artist-card">
+                                <div class="artist-image">
+                                    <img src="images/artist-2.jpg" alt="Artist" loading="lazy">
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play artist">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="artist-item">
+                            <article class="artist-card">
+                                <div class="artist-image">
+                                    <img src="images/artist-3.jpg" alt="Artist" loading="lazy">
+                                    <div class="play-overlay">
+                                        <span class="play-btn" aria-label="Play artist">
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                <polygon points="5 3 19 12 5 21 5 3"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                            </article>
+                        </li>
+                    </ul>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Player Bar -->
+    <footer class="player-bar">
+        <div class="player-container">
+            <!-- Now Playing -->
+            <div class="now-playing">
+                <img src="images/album-art.jpg" alt="Random Access Memories" class="album-art">
+                <div class="track-info">
+                    <h4 class="track-title">Get Lucky</h4>
+                    <p class="track-artist">Daft Punk</p>
+                    <p class="track-album">Random Access Memories</p>
+                </div>
+            </div>
+
+            <!-- Player Controls -->
+            <div class="player-controls">
+                <nav class="control-nav" aria-label="Playback Controls">
+                    <ul class="control-list">
+                        <li class="control-item">
+                            <a href="#" class="control-btn" aria-label="Shuffle">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="16 3 21 3 21 8"/>
+                                    <line x1="4" y1="20" x2="21" y2="3"/>
+                                    <polyline points="21 16 21 21 16 21"/>
+                                    <line x1="15" y1="15" x2="21" y2="21"/>
+                                    <line x1="4" y1="4" x2="9" y2="9"/>
+                                </svg>
+                            </a>
+                        </li>
+                        <li class="control-item">
+                            <a href="#" class="control-btn" aria-label="Previous">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="19 20 9 12 19 4 19 20"/>
+                                    <line x1="5" y1="19" x2="5" y2="5"/>
+                                </svg>
+                            </a>
+                        </li>
+                        <li class="control-item">
+                            <a href="#" class="control-btn play-pause" aria-label="Play/Pause">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <rect x="6" y="4" width="4" height="16"/>
+                                    <rect x="14" y="4" width="4" height="16"/>
+                                </svg>
+                            </a>
+                        </li>
+                        <li class="control-item">
+                            <a href="#" class="control-btn" aria-label="Next">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="5 4 15 12 5 20 5 4"/>
+                                    <line x1="19" y1="5" x2="19" y2="19"/>
+                                </svg>
+                            </a>
+                        </li>
+                        <li class="control-item">
+                            <a href="#" class="control-btn repeat" aria-label="Repeat">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="17 1 21 5 17 9"/>
+                                    <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                                    <polyline points="7 23 3 19 7 15"/>
+                                    <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="progress-container">
+                    <span class="time current">2:25</span>
+                    <div class="progress-bar" role="slider" aria-label="Track progress" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-track">
+                            <div class="progress-fill"></div>
+                            <div class="progress-handle"></div>
+                        </div>
+                    </div>
+                    <span class="time total">4:45</span>
+                </div>
+            </div>
+
+            <!-- Volume Controls -->
+            <div class="volume-controls">
+                <nav class="volume-nav" aria-label="Volume and Additional Controls">
+                    <ul class="volume-list">
+                        <li class="volume-item">
+                            <a href="#" class="volume-btn" aria-label="Like">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                            </a>
+                        </li>
+                        <li class="volume-item">
+                            <a href="#" class="volume-btn" aria-label="Add to playlist">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="12" y1="8" x2="12" y2="16"/>
+                                    <line x1="8" y1="12" x2="16" y2="12"/>
+                                </svg>
+                            </a>
+                        </li>
+                        <li class="volume-item">
+                            <a href="#" class="volume-btn" aria-label="Queue">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="8" y1="6" x2="21" y2="6"/>
+                                    <line x1="8" y1="12" x2="21" y2="12"/>
+                                    <line x1="8" y1="18" x2="21" y2="18"/>
+                                    <line x1="3" y1="6" x2="3.01" y2="6"/>
+                                    <line x1="3" y1="12" x2="3.01" y2="12"/>
+                                    <line x1="3" y1="18" x2="3.01" y2="18"/>
+                                </svg>
+                            </a>
+                        </li>
+                        <li class="volume-item">
+                            <a href="#" class="volume-btn" aria-label="Devices">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="4" y="4" width="16" height="16" rx="2" ry="2"/>
+                                    <rect x="9" y="9" width="6" height="6"/>
+                                    <line x1="9" y1="1" x2="9" y2="4"/>
+                                    <line x1="15" y1="1" x2="15" y2="4"/>
+                                    <line x1="9" y1="20" x2="9" y2="23"/>
+                                    <line x1="15" y1="20" x2="15" y2="23"/>
+                                    <line x1="20" y1="9" x2="23" y2="9"/>
+                                    <line x1="20" y1="14" x2="23" y2="14"/>
+                                    <line x1="1" y1="9" x2="4" y2="9"/>
+                                    <line x1="1" y1="14" x2="4" y2="14"/>
+                                </svg>
+                            </a>
+                        </li>
+                        <li class="volume-item volume-slider-item">
+                            <a href="#" class="volume-btn" aria-label="Mute">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                                </svg>
+                            </a>
+                            <div class="volume-slider" role="slider" aria-label="Volume" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                                <div class="volume-track">
+                                    <div class="volume-fill"></div>
+                                    <div class="volume-handle"></div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="volume-item">
+                            <a href="#" class="volume-btn" aria-label="More options">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="1"/>
+                                    <circle cx="19" cy="12" r="1"/>
+                                    <circle cx="5" cy="12" r="1"/>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
